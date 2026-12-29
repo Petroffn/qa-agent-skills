@@ -1,10 +1,22 @@
 # QA Agent Skills
 
-[Українська](README.uk.md)
+**English** · [Українська](README.uk.md)
 
-QA workflows for coding agents, localized in English and Ukrainian. Choose one language per installation. Skills use the target project's instructions, test commands and environments.
+I'm exploring how coding agents can help test real projects, from reviewing a pull request to running a scenario on a virtual phone. This open-source toolkit brings those workflows to Codex and Claude Code in English and Ukrainian.
 
-## Install
+[Quick start](#quick-start) · [Choose a skill](#choose-a-skill) · [Full catalog](#catalog) · [Mobile MCP](#mobile-mcp) · [MIT license](LICENSE)
+
+## What's inside
+
+| Component | What you get |
+|---|---|
+| 10 QA skills | Review changes, design tests, investigate bugs, test web, API and mobile flows, and write automated tests. |
+| 2 skill evaluation skills | Check how an agent uses a skill and verify changes to the skill itself. |
+| Mobile MCP | Launch apps, tap, type and capture screenshots on iOS Simulator or Android Emulator. |
+
+All 12 skills are available in both languages. Install individual skills or the full set. The agent uses your project's instructions, test commands and environments.
+
+## Quick start
 
 Clone this repository with an account that has access. From the project where you want the skills, run:
 
@@ -15,6 +27,15 @@ python3 /absolute/path/to/qa-agent-skills/scripts/install-skills.py --agent code
 Use `--agent claude` for Claude Code, `--lang uk` for Ukrainian, or `--skill qa-review` for one package. The default destination is project-local. See [installation and updates](docs/install.md) and [mobile MCP setup](docs/mobile-setup.md).
 
 Try asking: “Use qa-review to check this change and report which checks ran with evidence.”
+
+## Choose a skill
+
+| I want to… | Start with |
+|---|---|
+| Check a pull request and see what actually passed | `qa-review` |
+| Turn a complaint into reproducible bug steps | `qa-bug-investigation` |
+| Prepare test cases for a new feature | `qa-test-design` |
+| Run a scenario on a virtual phone | `qa-mobile-flow` |
 
 ## Catalog
 
@@ -33,7 +54,11 @@ Try asking: “Use qa-review to check this change and report which checks ran wi
 | [skill-evaluation](skills/en/skill-evaluation/SKILL.md) | Agent evaluations with observable criteria |
 | [skill-change-verification](skills/en/skill-change-verification/SKILL.md) | Verification scoped to a skill change |
 
-The optional mobile MCP server connects to iOS Simulator and Android Emulator. It accepts user-supplied builds. Its smoke instructions use system Settings.
+## Mobile MCP
+
+Use your own simulator `.app` or emulator `.apk` and give the agent a scenario to check. To try the connection first, open system Settings and capture a screenshot.
+
+Settings navigation and screenshots were verified on Android Emulator. Live iOS Simulator verification is pending. [Set up the mobile MCP](docs/mobile-setup.md).
 
 ## Validate
 
