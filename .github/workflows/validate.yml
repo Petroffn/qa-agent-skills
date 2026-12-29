@@ -1,0 +1,22 @@
+name: Validate
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/validate-skills.py
+      - run: |
+          python scripts/install-skills.py --agent codex --lang en --project "$RUNNER_TEMP"
+          python scripts/install-skills.py --agent claude --lang uk --project "$RUNNER_TEMP"
+          test "$(find "$RUNNER_TEMP/.agents/skills" -name SKILL.md | wc -l)" -eq 12
+          test "$(find "$RUNNER_TEMP/.claude/skills" -name SKILL.md | wc -l)" -eq 12
+      - run: python -m pip install -r integrations/mobile-mcp/requirements.txt
+      - run: python scripts/smoke-mobile.py
