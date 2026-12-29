@@ -2,6 +2,13 @@
 
 [English](README.md) · **Українська**
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Skills: 12](https://img.shields.io/badge/skills-12-blue)](#каталог)
+[![Workflows](https://img.shields.io/badge/Workflows-3-blue)](#робочі-процеси)
+[![Testing types](https://img.shields.io/badge/Testing%20types-7-blue)](#види-тестування)
+[![Skill engineering](https://img.shields.io/badge/Skill%20engineering-2-blue)](#інженерія-скілів)
+[![skills.sh](https://img.shields.io/badge/ecosystem-skills.sh-black)](https://skills.sh/)
+
 Я досліджую, як агенти можуть допомагати тестувати реальні проєкти — від перевірки pull request до виконання сценарію на віртуальному телефоні. Це відкритий набір таких інструментів для Codex і Claude Code англійською та українською.
 
 [Швидкий старт](#швидкий-старт) · [Вибір скіла](#вибір-скіла) · [Повний каталог](#каталог) · [Мобільний MCP](#мобільний-mcp) · [Ліцензія MIT](LICENSE)
@@ -39,18 +46,30 @@ python3 /absolute/path/to/qa-agent-skills/scripts/install-skills.py --agent code
 
 ## Каталог
 
+### Робочі процеси
+
 | Скіл | Результат |
 |---|---|
 | [qa-review](skills/uk/qa-review/SKILL.md) | Висновок QA і докази для конкретної ревізії |
+| [qa-regression-selection](skills/uk/qa-regression-selection/SKILL.md) | Регресійне покриття змін з урахуванням ризиків |
+| [qa-bug-investigation](skills/uk/qa-bug-investigation/SKILL.md) | Кроки відтворення помилки та докази |
+
+### Види тестування
+
+| Скіл | Результат |
+|---|---|
 | [qa-requirements-review](skills/uk/qa-requirements-review/SKILL.md) | Пріоритезовані питання щодо неясних або нетестованих вимог |
 | [qa-test-design](skills/uk/qa-test-design/SKILL.md) | Пріоритезовані тест-кейси зі спостережуваними результатами |
-| [qa-regression-selection](skills/uk/qa-regression-selection/SKILL.md) | Регресійне покриття змін з урахуванням ризиків |
 | [qa-explore](skills/uk/qa-explore/SKILL.md) | Знахідки й покриття дослідницької сесії |
-| [qa-bug-investigation](skills/uk/qa-bug-investigation/SKILL.md) | Кроки відтворення помилки та докази |
 | [qa-web-flow](skills/uk/qa-web-flow/SKILL.md) | Результати браузерного сценарію та докази |
 | [qa-api-contract](skills/uk/qa-api-contract/SKILL.md) | Спостережувані розбіжності з контрактом API |
 | [qa-mobile-flow](skills/uk/qa-mobile-flow/SKILL.md) | Результати мобільного сценарію для кожної платформи |
 | [qa-automation](skills/uk/qa-automation/SKILL.md) | Автотест у стеку проєкту та результат запуску |
+
+### Інженерія скілів
+
+| Скіл | Результат |
+|---|---|
 | [skill-evaluation](skills/uk/skill-evaluation/SKILL.md) | Оцінювання агента за спостережуваними критеріями |
 | [skill-change-verification](skills/uk/skill-change-verification/SKILL.md) | Перевірки, що відповідають змінам скіла |
 

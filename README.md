@@ -2,6 +2,13 @@
 
 **English** · [Українська](README.uk.md)
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Skills: 12](https://img.shields.io/badge/skills-12-blue)](#catalog)
+[![Workflows](https://img.shields.io/badge/Workflows-3-blue)](#workflows)
+[![Testing types](https://img.shields.io/badge/Testing%20types-7-blue)](#testing-types)
+[![Skill engineering](https://img.shields.io/badge/Skill%20engineering-2-blue)](#skill-engineering)
+[![skills.sh](https://img.shields.io/badge/ecosystem-skills.sh-black)](https://skills.sh/)
+
 I'm exploring how coding agents can help test real projects, from reviewing a pull request to running a scenario on a virtual phone. This open-source toolkit brings those workflows to Codex and Claude Code in English and Ukrainian.
 
 [Quick start](#quick-start) · [Choose a skill](#choose-a-skill) · [Full catalog](#catalog) · [Mobile MCP](#mobile-mcp) · [MIT license](LICENSE)
@@ -39,18 +46,30 @@ Try asking: “Use qa-review to check this change and report which checks ran wi
 
 ## Catalog
 
+### Workflows
+
 | Skill | What it delivers |
 |---|---|
 | [qa-review](skills/en/qa-review/SKILL.md) | A revision-specific QA verdict and evidence |
+| [qa-regression-selection](skills/en/qa-regression-selection/SKILL.md) | Risk-based regression coverage for a change |
+| [qa-bug-investigation](skills/en/qa-bug-investigation/SKILL.md) | Reproduction steps and evidence for a bug |
+
+### Testing types
+
+| Skill | What it delivers |
+|---|---|
 | [qa-requirements-review](skills/en/qa-requirements-review/SKILL.md) | Prioritized questions about unclear or untestable requirements |
 | [qa-test-design](skills/en/qa-test-design/SKILL.md) | Prioritized test cases and observable expected results |
-| [qa-regression-selection](skills/en/qa-regression-selection/SKILL.md) | Risk-based regression coverage for a change |
 | [qa-explore](skills/en/qa-explore/SKILL.md) | Exploratory findings and coverage |
-| [qa-bug-investigation](skills/en/qa-bug-investigation/SKILL.md) | Reproduction steps and evidence for a bug |
 | [qa-web-flow](skills/en/qa-web-flow/SKILL.md) | Browser scenario results and evidence |
 | [qa-api-contract](skills/en/qa-api-contract/SKILL.md) | Observed API contract discrepancies |
 | [qa-mobile-flow](skills/en/qa-mobile-flow/SKILL.md) | Per-platform mobile scenario results |
 | [qa-automation](skills/en/qa-automation/SKILL.md) | A runnable automated test in the project's stack |
+
+### Skill engineering
+
+| Skill | What it delivers |
+|---|---|
 | [skill-evaluation](skills/en/skill-evaluation/SKILL.md) | Agent evaluations with observable criteria |
 | [skill-change-verification](skills/en/skill-change-verification/SKILL.md) | Verification scoped to a skill change |
 
