@@ -6,7 +6,7 @@ The MCP server runs on your machine over stdio. Its tools address virtual device
 
 | Platform | Dependencies |
 |---|---|
-| iOS Simulator | macOS, Xcode with a simulator runtime, working `xcrun simctl`. For touch, accessibility and text, install [idb client and companion](https://fbidb.io/docs/installation/) with label-aware `idb ui tap` support if you plan to tap by label. |
+| iOS Simulator | macOS, Xcode with a simulator runtime, working `xcrun simctl`. For touch, accessibility and text, install [idb client and companion](https://fbidb.io/idb/installation/) with label-aware `idb ui tap` support if you plan to tap by label. |
 | Android Emulator | Android SDK platform-tools and emulator, plus at least one configured AVD. Put `adb` and `emulator` on PATH. |
 
 ## Connect the server
@@ -43,3 +43,21 @@ A command-line smoke is available from the clone. The no-argument mode checks re
 ```
 
 Android device discovery, Settings launch and screenshots have been exercised through MCP on a running emulator. iOS device checks require a working CoreSimulator service and idb for interactive input.
+
+## iOS Settings smoke
+
+Use a normal macOS Terminal and an English-language simulator. Install both idb tools with the [official Homebrew formula](https://fbidb.io/idb/installation/):
+
+```sh
+brew tap meta/fb
+brew trust meta/fb
+brew install meta/fb/idb
+```
+
+If Homebrew reports outdated Command Line Tools, install a compatible package from [Apple Developer Downloads](https://developer.apple.com/download/all/?q=Command%20Line%20Tools). Open and boot the simulator in Xcode → Open Developer Tool → Device Hub (Xcode 27+) or Simulator (older Xcode). If Settings is already in a subsection, return to its main screen.
+
+```sh
+.venv/bin/python scripts/smoke-mobile.py --ios-settings
+```
+
+The script starts its own MCP stdio session. With multiple booted simulators, add `--device-id <UDID>`. Use `--output-dir <path>` to change the screenshot directory. Success prints `PASS: Settings → General via MCP`.

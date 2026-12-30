@@ -6,7 +6,7 @@ MCP-сервер працює локально через stdio. Кожна ко
 
 | Платформа | Залежності |
 |---|---|
-| iOS Simulator | macOS, Xcode із середовищем симулятора й робочий `xcrun simctl`. Для натискань, дерева доступності та введення потрібні [клієнт і companion idb](https://fbidb.io/docs/installation/). Для натискання за міткою потрібна відповідна підтримка в `idb ui tap`. |
+| iOS Simulator | macOS, Xcode із середовищем симулятора й робочий `xcrun simctl`. Для натискань, дерева доступності та введення потрібні [клієнт і companion idb](https://fbidb.io/idb/installation/). Для натискання за міткою потрібна відповідна підтримка в `idb ui tap`. |
 | Android Emulator | Android SDK platform-tools та emulator і щонайменше один налаштований AVD. Команди `adb` та `emulator` мають бути в PATH. |
 
 ## Підключення
@@ -24,3 +24,21 @@ MCP-сервер працює локально через stdio. Кожна ко
 Для свого застосунку передайте в `mobile_install` абсолютний шлях до каталогу `.app` для симулятора чи сумісного `.apk` для емулятора. Потім запустіть його через `mobile_launch`, указавши bundle ID або назву пакета. На Android підтримуються друковані символи ASCII, крім знака відсотка. Для тестових сценаріїв використовуйте синтетичні облікові дані.
 
 `.venv/bin/python scripts/smoke-mobile.py` перевіряє реєстрацію інструментів без пристрою. Пошук Android-емулятора, запуск системних налаштувань і отримання знімків перевірено через MCP. Для пристроєвих перевірок iOS потрібна робоча служба CoreSimulator, а для інтерактивних дій — idb.
+
+## iOS smoke
+
+Працюйте у звичайному Terminal на macOS із симулятором англійською мовою. Встановіть обидва компоненти idb з [офіційної формули Homebrew](https://fbidb.io/idb/installation/):
+
+```sh
+brew tap meta/fb
+brew trust meta/fb
+brew install meta/fb/idb
+```
+
+Якщо Homebrew повідомляє про застарілі Command Line Tools, встановіть сумісний пакет з [Apple Developer Downloads](https://developer.apple.com/download/all/?q=Command%20Line%20Tools). Відкрийте та запустіть симулятор через Xcode → Open Developer Tool → Device Hub (Xcode 27+) або Simulator (попередні версії Xcode). Якщо Settings уже відкрито в підрозділі, поверніться на головний екран налаштувань.
+
+```sh
+.venv/bin/python scripts/smoke-mobile.py --ios-settings
+```
+
+Скрипт сам запускає MCP-сесію через stdio. Якщо запущено кілька симуляторів, додайте `--device-id <UDID>`. Параметр `--output-dir <шлях>` змінює каталог знімків. У разі успіху команда виводить `PASS: Settings → General via MCP`.

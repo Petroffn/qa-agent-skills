@@ -77,7 +77,13 @@ Try asking: “Use qa-review to check this change and report which checks ran wi
 
 Use your own simulator `.app` or emulator `.apk` and give the agent a scenario to check. To try the connection first, open system Settings and capture a screenshot.
 
-Settings navigation and screenshots were verified on Android Emulator. Live iOS Simulator verification is pending. [Set up the mobile MCP](docs/mobile-setup.md).
+Settings navigation and screenshots were verified on Android Emulator and on iPhone 17 Pro Max with iOS 26.5. After [setting up the mobile MCP](docs/mobile-setup.md#ios-settings-smoke) and opening a booted simulator, run from the repository root:
+
+```sh
+.venv/bin/python scripts/smoke-mobile.py --ios-settings
+```
+
+The smoke opens Settings, taps General by accessibility label, verifies the General heading, and writes two PNGs to `smoke-artifacts/`.
 
 ## Validate
 

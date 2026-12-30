@@ -77,7 +77,13 @@ python3 /absolute/path/to/qa-agent-skills/scripts/install-skills.py --agent code
 
 Передайте агенту свою збірку `.app` для симулятора або `.apk` для емулятора та сценарій перевірки. Щоб спочатку перевірити підключення, відкрийте системні налаштування і зробіть знімок екрана.
 
-На Android Emulator перевірено переходи в налаштуваннях і знімки екрана. Перевірка на запущеному iOS Simulator ще попереду. [Налаштування мобільного MCP](docs/mobile-setup.uk.md).
+Перехід у налаштуваннях і знімки екрана перевірено на Android Emulator та iPhone 17 Pro Max з iOS 26.5. Після [налаштування мобільного MCP](docs/mobile-setup.uk.md#ios-smoke) відкрийте запущений симулятор і виконайте в корені репозиторію:
+
+```sh
+.venv/bin/python scripts/smoke-mobile.py --ios-settings
+```
+
+Команда відкриває Settings, натискає General за міткою доступності, перевіряє заголовок General і зберігає два PNG у `smoke-artifacts/`.
 
 ## Перевірка
 
